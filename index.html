@@ -6,13 +6,6 @@
   <meta name="description" content="Atran — Physiotherapy Clinical Assessment Platform">
   <title>عطران | Atran</title>
   <link rel="stylesheet" href="css/style.css">
-  <script>
-    try {
-      if (sessionStorage.getItem("atran-entered")) {
-        document.documentElement.classList.add("splash-done");
-      }
-    } catch (e) {}
-  </script>
 </head>
 <body>
   <!--
@@ -46,7 +39,6 @@
       <button type="button" class="splash-enter" id="splashEnter">
         <span data-i18n="enter">دخول</span>
       </button>
-      <div class="splash-progress" aria-hidden="true"><span id="splashBar"></span></div>
     </div>
     <p class="splash-credit">
       Muscle illustration: Ryan Hoyme, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0</a>

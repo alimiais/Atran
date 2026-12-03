@@ -142,38 +142,19 @@ render();
   const splash = document.getElementById("splash");
   if (!splash) return;
 
-  const entered = (() => {
-    try { return sessionStorage.getItem("atran-entered") === "1"; }
-    catch (e) { return false; }
-  })();
-
-  if (entered || document.documentElement.classList.contains("splash-done")) {
-    splash.hidden = true;
-    return;
-  }
-
   document.body.classList.add("splash-open");
   const enterBtn = document.getElementById("splashEnter");
   if (enterBtn) enterBtn.focus();
 
-  let timer = setTimeout(leaveSplash, 5000);
-
   function leaveSplash() {
     if (!document.body.classList.contains("splash-open")) return;
-    clearTimeout(timer);
     splash.classList.add("is-leaving");
     document.body.classList.remove("splash-open");
-    document.documentElement.classList.add("splash-done");
-    try { sessionStorage.setItem("atran-entered", "1"); } catch (e) {}
     setTimeout(() => { splash.hidden = true; }, 550);
   }
 
-  document.getElementById("splashEnter").addEventListener("click", leaveSplash);
+  enterBtn.addEventListener("click", leaveSplash);
   document.getElementById("splashLangBtn").addEventListener("click", () => {
     document.getElementById("langBtn").click();
-  });
-  document.addEventListener("keydown", (ev) => {
-    if (!document.body.classList.contains("splash-open")) return;
-    if (ev.key === "Enter" || ev.key === "Escape") leaveSplash();
   });
 })();

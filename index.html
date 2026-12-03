@@ -6,8 +6,54 @@
   <meta name="description" content="Atran — Physiotherapy Clinical Assessment Platform">
   <title>عطران | Atran</title>
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("atran-entered")) {
+        document.documentElement.classList.add("splash-done");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <!--
+    Splash muscle asset (library image, not drawn in code):
+    File: Skeleton_and_muscles.png — Ryan Hoyme (massagenerds), CC0 1.0
+    https://commons.wikimedia.org/wiki/File:Skeleton_and_muscles.png
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Resized/compressed copy in assets/ for the web. See assets/CREDITS.txt
+  -->
+  <div id="splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <button type="button" class="splash-lang" id="splashLangBtn">EN</button>
+    <div class="splash-orbs" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <div class="splash-figure">
+        <picture>
+          <source srcset="assets/skeleton-and-muscles.webp" type="image/webp">
+          <img
+            class="splash-muscles"
+            src="assets/skeleton-and-muscles.png"
+            width="670"
+            height="1600"
+            alt=""
+            data-i18n-alt="splashAlt"
+            decoding="async"
+            fetchpriority="high">
+        </picture>
+      </div>
+      <p class="splash-kicker" data-i18n="splashKicker">منصة التقييم السريري</p>
+      <h1 id="splashTitle" class="splash-title" data-i18n="brand">عطران</h1>
+      <p class="splash-tagline" data-i18n="tagline">منصة التقييم السريري للعلاج الطبيعي</p>
+      <button type="button" class="splash-enter" id="splashEnter">
+        <span data-i18n="enter">دخول</span>
+      </button>
+      <div class="splash-progress" aria-hidden="true"><span id="splashBar"></span></div>
+    </div>
+    <p class="splash-credit">
+      Muscle illustration: Ryan Hoyme, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0</a>
+      · <a href="https://commons.wikimedia.org/wiki/File:Skeleton_and_muscles.png" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a>
+    </p>
+  </div>
+
   <div class="app">
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>

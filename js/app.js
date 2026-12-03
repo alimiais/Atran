@@ -23,7 +23,10 @@ const i18n = {
     placeholder: "المحتوى سيُضاف لاحقاً",
     coming: "قسم فارغ — جاهز للتعبئة",
     disclaimer: "هذه المنصة مرجع تعليمي للأخصائيين، وليست تشخيصاً آلياً.",
-    langBtn: "EN"
+    langBtn: "EN",
+    enter: "دخول",
+    splashKicker: "منصة التقييم السريري",
+    splashAlt: "الجهاز العضلي والهيكلي للإنسان"
   },
   en: {
     brand: "Atran",
@@ -33,7 +36,10 @@ const i18n = {
     placeholder: "Content will be added later",
     coming: "Empty section — ready to fill",
     disclaimer: "This platform is an educational reference for clinicians, not an automated diagnosis.",
-    langBtn: "عربي"
+    langBtn: "عربي",
+    enter: "Enter",
+    splashKicker: "Clinical Assessment Platform",
+    splashAlt: "Human muscular and skeletal system"
   }
 };
 
@@ -52,6 +58,11 @@ function applyLang() {
     el.textContent = t(el.dataset.i18n);
   });
   document.getElementById("langBtn").textContent = t("langBtn");
+  const splashLang = document.getElementById("splashLangBtn");
+  if (splashLang) splashLang.textContent = t("langBtn");
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.setAttribute("alt", t(el.dataset.i18nAlt));
+  });
   document.title = state.lang === "ar" ? "عطران | Atran" : "Atran | عطران";
 }
 
@@ -124,3 +135,45 @@ document.getElementById("menuBtn").addEventListener("click", () => {
 document.getElementById("overlay").addEventListener("click", closeMenu);
 window.addEventListener("hashchange", render);
 render();
+
+
+/* Splash entry page — does not change hash routing */
+(function initSplash() {
+  const splash = document.getElementById("splash");
+  if (!splash) return;
+
+  const entered = (() => {
+    try { return sessionStorage.getItem("atran-entered") === "1"; }
+    catch (e) { return false; }
+  })();
+
+  if (entered || document.documentElement.classList.contains("splash-done")) {
+    splash.hidden = true;
+    return;
+  }
+
+  document.body.classList.add("splash-open");
+  const enterBtn = document.getElementById("splashEnter");
+  if (enterBtn) enterBtn.focus();
+
+  let timer = setTimeout(leaveSplash, 5000);
+
+  function leaveSplash() {
+    if (!document.body.classList.contains("splash-open")) return;
+    clearTimeout(timer);
+    splash.classList.add("is-leaving");
+    document.body.classList.remove("splash-open");
+    document.documentElement.classList.add("splash-done");
+    try { sessionStorage.setItem("atran-entered", "1"); } catch (e) {}
+    setTimeout(() => { splash.hidden = true; }, 550);
+  }
+
+  document.getElementById("splashEnter").addEventListener("click", leaveSplash);
+  document.getElementById("splashLangBtn").addEventListener("click", () => {
+    document.getElementById("langBtn").click();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (!document.body.classList.contains("splash-open")) return;
+    if (ev.key === "Enter" || ev.key === "Escape") leaveSplash();
+  });
+})();

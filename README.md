@@ -23,3 +23,7 @@ Physiotherapy Clinical Assessment Platform — basic HTML skeleton (v0.1).
 Bilingual Arabic (RTL) / English (LTR). Open `index.html` or use GitHub Pages.
 
 This platform is an educational reference for clinicians, not an automated diagnosis.
+
+## Credits
+
+Splash muscle illustration: Ryan Hoyme (massagenerds), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — [Skeleton and muscles](https://commons.wikimedia.org/wiki/File:Skeleton_and_muscles.png) on Wikimedia Commons (resized for the web).

@@ -6,3 +6,4 @@ Author: Ryan Hoyme (massagenerds)
 License: CC0 1.0 Universal (Public Domain Dedication)
 https://creativecommons.org/publicdomain/zero/1.0/
 Note: resized and compressed from the Wikimedia original for web use; no creative changes.
+og-image.png, favicon.png, apple-touch-icon.png: cropped/resized derivatives of the same CC0 image for link previews and icons.
